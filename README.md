@@ -30,7 +30,19 @@ You bought a 65 W charger, but your laptop charges slowly. Is it the charger, th
 
 ## Screenshots
 
-<!-- Screenshots go here (docs/*.png): start screen, measuring, a result on Windows, a result on a Mac. -->
+<table>
+<tr>
+<td width="50%"><img src="docs/demo-result.png" alt="Result: a 65 W charger delivering only 28 W"></td>
+<td width="50%"><img src="docs/windows-full.png" alt="Cable Check on Windows with a full battery"></td>
+</tr>
+<tr>
+<td align="center"><sub>A 65 W charger that only gets 28 W through (sample data)</sub></td>
+<td align="center"><sub>Real run on Windows 11: the battery is full, so it asks you to test between 20 and 80%</sub></td>
+</tr>
+</table>
+
+<p align="center"><img src="docs/demo-mac.png" width="640" alt="On a Mac, Cable Check reads what the charger and cable agreed on"></p>
+<p align="center"><sub>On a Mac it reads what the charger and cable actually agreed on (sample data)</sub></p>
 
 ## Download
 
