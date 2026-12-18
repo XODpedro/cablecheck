@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cable Check</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0V7zM12 17v5"/></svg>Cable Check</div>
+  <div class="pill" id="pill"><span class="dot"></span><span id="pillText">Reading the battery…</span></div>
+</header>
+
+<main>
+  <section id="app" class="view" data-state="idle">
+    <!-- START -->
+    <div class="idle">
+      <div class="hero">
+        <div class="plug" id="plug">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 5v9M30 5v9M12 14h24v8a12 12 0 0 1-24 0v-8zM24 34v9"/><path class="bolt" d="M25.5 17.5l-5 7h4.5l-2 6 5.5-8h-4.5z"/></svg>
+        </div>
+        <h1 id="plugTitle">Plug in your charger</h1>
+        <p class="muted" id="plugSub">Cable Check measures how much power really gets into your laptop.</p>
+        <div class="live-mini" id="liveMini"></div>
+      </div>
+
+      <div class="notice" id="notice" hidden></div>
+
+      <div id="setup">
+      <h3>What does your charger say?</h3>
+      <p class="muted small">Look for a number like "65 W" printed on the charger. It's fine if you don't know.</p>
+      <div class="chips" id="chips">
+        <button data-w="20">20 W</button><button data-w="30">30 W</button><button data-w="45">45 W</button><button data-w="65">65 W</button>
+        <button data-w="90">90 W</button><button data-w="100">100 W</button><button data-w="140">140 W</button>
+        <label class="custom"><input id="customW" type="number" min="5" max="500" step="1" placeholder="Other" aria-label="Other wattage"><span>W</span></label>
+        <button data-w="0" class="unk">I don't know</button>
+      </div>
+      <p class="muted small prefill" id="prefill" hidden></p>
+
+      <div class="startrow">
+        <button class="btn primary big" id="go" disabled>Start the test</button>
+        <span class="muted small" id="goHint"></span>
+      </div>
+
+      <div class="tip" id="tip"></div>
+      </div>
+      <div class="health" id="health1"></div>
+    </div>
+
+    <!-- MEASURING -->
+    <div class="running">
+      <p class="muted center-t">Measuring the power coming in…</p>
+      <div class="bignum"><span id="bigW">—</span><small>W</small></div>
+      <p class="muted center-t small" id="bigSub">from the charger, live estimate</p>
+      <svg class="spark" id="spark" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path class="area" d=""/><path class="line" d=""/></svg>
+      <div class="prog"><i id="progBar"></i></div>
+      <div class="progrow"><span id="progLeft"></span><span id="progInfo"></span></div>
+      <div class="notice warn" id="runWarn" hidden></div>
+      <p class="muted small center-t">Keep the charger plugged in and leave the laptop alone until the test ends.</p>
+      <div class="actions center-a"><button class="btn" id="cancel">Cancel</button></div>
+    </div>
+
+    <!-- RESULT -->
+    <div class="result">
+      <div class="verdict" id="verdict"></div>
+      <div class="metrics" id="metrics"></div>
+      <div id="notesWrap"><h3>Good to know</h3><ul class="findings" id="notes"></ul></div>
+      <div id="tipsWrap"><h3>How to fix it</h3><ul class="findings tips" id="tips"></ul></div>
+      <div id="healthWrap"><h3>Battery health</h3><div class="health" id="health2"></div></div>
+      <div class="actions">
+        <button class="btn primary" id="again">Test again</button>
+        <button class="btn" id="copy">Copy report</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><span>Made by XODpedro</span><span id="ver"></span></footer>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

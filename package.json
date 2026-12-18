@@ -1,0 +1,102 @@
+{
+  "name": "cablecheck",
+  "productName": "Cable Check",
+  "version": "0.1.0",
+  "description": "Is your charger or cable lying to you? Measure how much power really gets into your laptop.",
+  "main": "src/main.js",
+  "author": "XODpedro",
+  "license": "AGPL-3.0-only",
+  "homepage": "https://github.com/XODpedro/cablecheck",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/XODpedro/cablecheck.git"
+  },
+  "keywords": [
+    "charger",
+    "usb-c",
+    "power delivery",
+    "cable",
+    "battery",
+    "laptop",
+    "charging",
+    "electron"
+  ],
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/parse.test.js && node test/verdict.test.js",
+    "dist": "electron-builder --publish never",
+    "dist:win": "electron-builder --win portable nsis --x64 --publish never",
+    "dist:mac": "electron-builder --mac --publish never",
+    "dist:linux": "electron-builder --linux --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.xodpedro.cablecheck",
+    "productName": "Cable Check",
+    "copyright": "Made by XODpedro",
+    "artifactName": "CableCheck-${version}-${os}-${arch}.${ext}",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "build/icon.png",
+      "package.json",
+      "!test"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "CableCheck-${version}-portable.exe",
+      "unpackDirName": "CableCheck"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "CableCheck-${version}-setup.exe"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "category": "public.app-category.utilities",
+      "icon": "build/icon.png"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Utility",
+      "icon": "build/icon.png",
+      "maintainer": "XODpedro",
+      "executableName": "cablecheck"
+    }
+  }
+}
